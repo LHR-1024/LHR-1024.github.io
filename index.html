@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>李赫然 · 个人主页</title>
-<meta name="description" content="李赫然的个人主页：首页、关于我、联系我">
+<meta name="description" content="李赫然的个人主页：首页、关于我、联系我，还有一块留言板。">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACy0lEQVR42r2Xv2tUQRDHP7O7d5e75Ez8hSGFoqIEURsbIYiFhYhNFCGFvaD+C6IGsUvQQgz4J4igIFrZWFgpFlaCYKUGFWNCkrskt7tj8Z5JCMnl5e5eBh6PN7zd/e7Od76zI4BMDjNactxYDOxUMORoArFk+Vv3PB54wR37/RKjfSVu1wIVBSF/kwiVviJnfx9F5McwNWsoNRQx2wOACFoQNCgLDqHs8z73NWZAvCICFQOosP32f01HlmOXDBBVWwLiMv0VNNO5dh5Auq50VzfdvdbmWgKxMQBj0flA782HlIdGIAawbiVgmh57DGAMs0/vMfd8AtNjE1/bAFTBQunkOczO/k0nKh47A88msvElEwARiLDw4RXlYhliwOw9gLhigm9hjjD9C9EIRlj69Abs1skoPy7RfEQAig4i7HnwkcL+EwDU3z1l6v5VTNVB9OiSR2weWeAEvIe4ZncaEr8PEBVx0lIqmkz5LbJObFOf2OSdqw5sGCVd9aS8MaviEHynAGTUVq/Eul/+NpXNdbYzAERQr9jdA1TPX0N27CFMfmH+9QSEBojmDMBYtO7pOj1Mz8idZffC+5f4b1+RogGNOYcAkkWChxib8GarAERAzPp+6xLSiSQiJCaV67jhjrcGICWWNkKqAyuTamOROONBfXLRmwFdnO9gGoqAV0zfbuy+gxAUKXWvDOw/TPeFK0jZJCScDxQHh1bGatsADLoU6L3+hK7TlxOh+V/9UIqDQ+y6NbTOha+R6FvGiti8Ghqw/YdWcSFDpTOF5czI8r/b7NJWe/2I0qmLCbNNhhtHKt1x+ifxzyTimlfI5tVQQOvJPbolfSq3q4QKUrGt60IGHrhUMaSdSdrsEZopdX6mqwDUnBBj5sztTGvmhAjUjMJYtYBxwrY1SE6QagGjMGbHP/P29xFMl+V4ULrIuUFN2/Op2QbjAy+4+w8aAgcpBOuefwAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
@@ -243,7 +243,108 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .btn.ghost:hover { background: rgba(201, 102, 31, .09); }
 
+/* ===== 留言板 ===== */
+.notes {
+  margin-top: 22px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #FFFDF6;
+}
 
+.notes[hidden] { display: none; }
+
+.notes-label {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.notes textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+  resize: vertical;
+}
+.notes textarea::placeholder { color: var(--muted); }
+
+.notes-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.notes-hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notes-list {
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px dashed var(--rule-deep);
+  list-style: none;
+}
+
+.notes-list li {
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+.notes-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.notes-body {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 15px;
+}
+
+.notes-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.notes-time { color: var(--muted); font-size: 12.5px; }
+
+.linkbtn {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.linkbtn:hover { color: var(--clay); }
+
+.bind-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.notes-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
 
 /* ===== 关于我 ===== */
 .sec-title {
@@ -427,6 +528,17 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .view, .ripple, .toast { animation: none !important; transition: none !important; }
   .ripple { display: none; }
 }
+
+/* ===== 内嵌小游戏：拾光者 ===== */
+.view.game-on{padding-top:22px}
+.game-intro{margin:0 0 16px;color:var(--ink-2);font-size:14px;line-height:1.8}
+.game-frame-wrap{position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/10;min-height:420px;
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#070b1c;
+  box-shadow:0 14px 44px rgba(59,46,37,.22)}
+.game-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#070b1c}
+.game-note{margin:14px auto 0;max-width:960px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.game-note b{color:var(--clay-dark)}
+@media(max-width:600px){.game-frame-wrap{min-height:520px;aspect-ratio:auto}}
 </style>
 </head>
 <body>
@@ -441,6 +553,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     <a href="#home" id="nav-home">首页</a>
     <a href="#about" id="nav-about">关于我</a>
     <a href="#contact" id="nav-contact">联系我</a>
+    <a href="#game" id="nav-game">拾光者</a>
   </nav>
 </header>
 
@@ -454,9 +567,21 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
       <p class="hero-meta">2014.7.22 <span class="dash">—</span> ?</p>
       <p class="hero-note">时间轴上空余的部分 由我自己来书写</p>
       <div class="hero-actions">
+        <button class="btn" type="button" id="open-notes">给我留言</button>
         <a class="btn ghost" href="#about">看看我的经历</a>
       </div>
     </div>
+
+    <div class="notes" id="notes" hidden>
+      <label class="notes-label" for="note-input">想对我说点什么？</label>
+      <textarea id="note-input" placeholder="写一句给我吧，长短都行。"></textarea>
+      <div class="notes-row">
+        <button class="btn" type="button" id="save-note">保存留言</button>
+        <button class="btn ghost" type="button" id="export-doc">存成 Word 文档</button>
+      </div>
+      <p class="notes-hint" id="bind-state" hidden>留言暂存在本机；绑定一个 Word 文件后，每次保存都会写进那个文件。</p>
+      <div class="bind-line" id="bind-row" hidden>
+        <button class="linkbtn" type="button" id="bind-file">绑定文件</button>
       </div>
       <ul class="notes-list" id="notes-list"></ul>
     </div>
@@ -465,7 +590,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   <!-- ===== 视图：关于我 ===== -->
   <section class="view" id="about" hidden>
     <h2 class="sec-title">关于我</h2>
-    <p class="sec-lede">我的人生时间轴</p>
+    <p class="sec-lede">一条还很短的线，先记下走过的地方。</p>
 
     <div class="timeline" role="list" id="timeline"></div>
 
@@ -477,9 +602,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   </section>
 
   <!-- ===== 视图：联系我 ===== -->
-  <section class="view" id=scontact" hidden>
+  <section class="view" id="contact" hidden>
     <h2 class="sec-title">联系我</h2>
-    <p class="sec-lede">尽量不要打电话 若要联系我请用邮箱</p>
+    <p class="sec-lede">两种都能找到我，电话更快一点。</p>
 
     <div class="cards">
       <div class="card">
@@ -511,20 +636,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     </div>
   </section>
 
-</main>
-
-<footer class="footer">
-  <span>© LHR_Web</span>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function () {
-  'use strict';
-
   /* ---------- 视图切换 ---------- */
-  var views = { home: null, about: null, contact: null };
+  var views = { home: null, about: null, contact: null, game: null };
   Object.keys(views).forEach(function (key) {
     views[key] = document.getElementById(key);
   });
@@ -544,6 +657,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
       else { link.removeAttribute('aria-current'); }
     });
     window.scrollTo(0, 0);
+    if (key === "game" && typeof mountGame === "function") { mountGame(); }
   }
 
   window.addEventListener('hashchange', render);
@@ -800,517 +914,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
   }
-
-  /* ---------- 留言板 ---------- */
-  var KEY = 'lhr.notes.v1';
-  var memory = [];
-  var panel = document.getElementById('notes');
-  var input = document.getElementById('note-input');
-  var list = document.getElementById('notes-list');
-  var openBtn = document.getElementById('open-notes');
-
-  function readNotes() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (err) {
-      return memory.slice();
-    }
-  }
-
-  function writeNotes(items) {
-    memory = items.slice();
-    try {
-      localStorage.setItem(KEY, JSON.stringify(items));
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function stamp(ms) {
-    var d = new Date(ms);
-    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
-    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) +
-           ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-  }
-
-  function drawNotes() {
-    var items = readNotes().filter(function (n) { return !n.deleted; });
-    list.textContent = '';
-
-    if (!items.length) {
-      var empty = document.createElement('p');
-      empty.className = 'notes-empty';
-      empty.textContent = '还没有留言，写第一句吧。';
-      list.appendChild(empty);
-      return;
-    }
-
-    items.slice().reverse().forEach(function (item) {
-      var li = document.createElement('li');
-
-      var body = document.createElement('p');
-      body.className = 'notes-body';
-      body.textContent = item.text;
-
-      var foot = document.createElement('div');
-      foot.className = 'notes-foot';
-
-      var time = document.createElement('span');
-      time.className = 'notes-time';
-      time.textContent = stamp(item.at);
-
-      var del = document.createElement('button');
-      del.className = 'linkbtn';
-      del.type = 'button';
-      del.textContent = '删除';
-      del.addEventListener('click', function () {
-        var all = readNotes();
-        var target = all.filter(function (n) { return n.id === item.id; })[0];
-        if (!target) { return; }
-        target.deleted = true;
-        target.deletedAt = Date.now();
-        writeNotes(all);
-        drawNotes();
-        syncBound(all);
-        showToast('已删除');
-      });
-
-      foot.appendChild(time);
-      foot.appendChild(del);
-      li.appendChild(body);
-      li.appendChild(foot);
-      list.appendChild(li);
-    });
-  }
-
-  openBtn.addEventListener('click', function () {
-    panel.hidden = !panel.hidden;
-    if (!panel.hidden) {
-      input.focus();
-      openBtn.textContent = '收起留言板';
-    } else {
-      openBtn.textContent = '给我留言';
-    }
-  });
-
-  document.getElementById('save-note').addEventListener('click', function () {
-    var text = input.value.trim();
-    if (!text) {
-      input.focus();
-      showToast('先写点什么');
-      return;
-    }
-    var items = readNotes();
-    items.push({ id: String(Date.now()) + Math.random().toString(16).slice(2, 6), text: text, at: Date.now() });
-    writeNotes(items);
-    input.value = '';
-    drawNotes();
-    syncBound(items);
-    showToast('留好了，谢谢');
-  });
-
-  drawNotes();
-
-  /* ---------- 导出为 Word 文档 ---------- */
-  var CRC_TABLE = (function () {
-    var t = new Uint32Array(256);
-    for (var n = 0; n < 256; n++) {
-      var c = n;
-      for (var k = 0; k < 8; k++) { c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); }
-      t[n] = c >>> 0;
-    }
-    return t;
-  })();
-
-  function crc32(buf) {
-    var c = 0xFFFFFFFF;
-    for (var i = 0; i < buf.length; i++) { c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8); }
-    return (c ^ 0xFFFFFFFF) >>> 0;
-  }
-
-  function makeZip(files) {
-    var chunks = [];
-    var central = [];
-    var offset = 0;
-
-    files.forEach(function (f) {
-      var name = new TextEncoder().encode(f.name);
-      var data = f.data;
-      var crc = crc32(data);
-
-      var lh = new Uint8Array(30 + name.length);
-      var lv = new DataView(lh.buffer);
-      lv.setUint32(0, 0x04034b50, true);
-      lv.setUint16(4, 20, true);
-      lv.setUint16(6, 0x0800, true);
-      lv.setUint16(8, 0, true);
-      lv.setUint16(10, 0, true);
-      lv.setUint16(12, 0x21, true);
-      lv.setUint32(14, crc, true);
-      lv.setUint32(18, data.length, true);
-      lv.setUint32(22, data.length, true);
-      lv.setUint16(26, name.length, true);
-      lv.setUint16(28, 0, true);
-      lh.set(name, 30);
-      chunks.push(lh, data);
-
-      var ch = new Uint8Array(46 + name.length);
-      var cv = new DataView(ch.buffer);
-      cv.setUint32(0, 0x02014b50, true);
-      cv.setUint16(4, 20, true);
-      cv.setUint16(6, 20, true);
-      cv.setUint16(8, 0x0800, true);
-      cv.setUint16(10, 0, true);
-      cv.setUint16(12, 0, true);
-      cv.setUint16(14, 0x21, true);
-      cv.setUint32(16, crc, true);
-      cv.setUint32(20, data.length, true);
-      cv.setUint32(24, data.length, true);
-      cv.setUint16(28, name.length, true);
-      cv.setUint16(30, 0, true);
-      cv.setUint16(32, 0, true);
-      cv.setUint16(34, 0, true);
-      cv.setUint16(36, 0, true);
-      cv.setUint32(38, 0, true);
-      cv.setUint32(42, offset, true);
-      ch.set(name, 46);
-      central.push(ch);
-
-      offset += lh.length + data.length;
-    });
-
-    var cdSize = central.reduce(function (s, c) { return s + c.length; }, 0);
-    var end = new Uint8Array(22);
-    var ev = new DataView(end.buffer);
-    ev.setUint32(0, 0x06054b50, true);
-    ev.setUint16(4, 0, true);
-    ev.setUint16(6, 0, true);
-    ev.setUint16(8, files.length, true);
-    ev.setUint16(10, files.length, true);
-    ev.setUint32(12, cdSize, true);
-    ev.setUint32(16, offset, true);
-    ev.setUint16(20, 0, true);
-
-    var all = chunks.concat(central, [end]);
-    var total = all.reduce(function (s, p) { return s + p.length; }, 0);
-    var out = new Uint8Array(total);
-    var pos = 0;
-    all.forEach(function (p) { out.set(p, pos); pos += p.length; });
-    return out;
-  }
-
-  function xmlEsc(s) {
-    return String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function docRun(text, opt) {
-    opt = opt || {};
-    var rpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="' +
-      (opt.font || '宋体') + '"/>' +
-      (opt.bold ? '<w:b/>' : '') +
-      (opt.strike ? '<w:strike/>' : '') +
-      '<w:color w:val="' + (opt.color || '333333') + '"/>' +
-      '<w:sz w:val="' + (opt.size || 24) + '"/></w:rPr>';
-    return '<w:r>' + rpr + '<w:t xml:space="preserve">' + xmlEsc(text) + '</w:t></w:r>';
-  }
-
-  function docPara(runsXml, opt) {
-    opt = opt || {};
-    var ppr = '<w:pPr>' +
-      (opt.align ? '<w:jc w:val="' + opt.align + '"/>' : '') +
-      '<w:spacing w:before="' + (opt.before || 0) + '" w:after="' + (opt.after || 0) +
-      '" w:line="320" w:lineRule="auto"/>' +
-      (opt.indent ? '<w:ind w:left="' + opt.indent + '"/>' : '') +
-      (opt.border ? '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="6" w:color="C9661F"/></w:pBdr>' : '') +
-      '</w:pPr>';
-    return '<w:p>' + ppr + runsXml + '</w:p>';
-  }
-
-  function buildDocx(opts) {
-    var title = opts.title || '留言记录';
-    var owner = opts.owner || '';
-    var when = opts.when || '';
-    var items = opts.items || [];
-
-    var goneCount = items.filter(function (n) { return n.deleted; }).length;
-
-    var body = '';
-    body += docPara(docRun(title, { size: 44, bold: true, color: '3B2E25', font: '黑体' }), { after: 120 });
-    body += docPara(
-      docRun(owner, { size: 20, color: '9C8A7B' }) +
-      docRun('　导出时间 ' + when, { size: 20, color: '9C8A7B' }) +
-      docRun('　共 ' + items.length + ' 条' +
-        (goneCount ? '（其中已删除 ' + goneCount + ' 条）' : ''), { size: 20, color: '9C8A7B' }),
-      { after: 240, border: true }
-    );
-
-    items.forEach(function (item, i) {
-      var no = ('0' + (i + 1)).slice(-2);
-      var isGone = !!item.deleted;
-      body += docPara(
-        docRun(no, { size: 20, color: isGone ? '9C8A7B' : 'C9661F', bold: true }) +
-        docRun('　' + (item.time || ''), { size: 20, color: '9C8A7B' }) +
-        (isGone ? docRun('　已删除' + (item.deletedAt ? ' ' + item.deletedAt : ''),
-                  { size: 20, color: 'A65217' }) : ''),
-        { before: 240, after: 60 }
-      );
-      String(item.text).split(/\r?\n/).forEach(function (line) {
-        body += docPara(docRun(line || ' ', {
-          size: 24,
-          color: isGone ? '9C8A7B' : '3B2E25',
-          strike: isGone
-        }), { indent: 240 });
-      });
-    });
-
-    var sect = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
-      '<w:pgMar w:top="1440" w:right="1304" w:bottom="1440" w:left="1304" w:header="851" w:footer="992" w:gutter="0"/>' +
-      '<w:docGrid w:linePitch="312"/></w:sectPr>';
-
-    var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
-      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-      '<w:body>' + body + sect + '</w:body></w:document>';
-
-    var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
-      '<w:docDefaults><w:rPrDefault><w:rPr>' +
-      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体" w:cs="Times New Roman"/>' +
-      '<w:sz w:val="24"/><w:szCs w:val="24"/>' +
-      '</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:line="320" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
-      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
-      '</w:styles>';
-
-    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
-      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-      '<Default Extension="xml" ContentType="application/xml"/>' +
-      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
-      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
-      '</Types>';
-
-    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
-      '</Relationships>';
-
-    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
-      '</Relationships>';
-
-    var enc = function (s) { return new TextEncoder().encode(s); };
-
-    return makeZip([
-      { name: '[Content_Types].xml', data: enc(contentTypes) },
-      { name: '_rels/.rels', data: enc(rootRels) },
-      { name: 'word/document.xml', data: enc(doc) },
-      { name: 'word/_rels/document.xml.rels', data: enc(docRels) },
-      { name: 'word/styles.xml', data: enc(styles) }
-    ]);
-  }
-
-  function fileStamp() {
-    var d = new Date();
-    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
-    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes());
-  }
-
-  document.getElementById('export-doc').addEventListener('click', function () {
-    var items = readNotes().sort(function (a, b) { return a.at - b.at; });
-    if (!items.length) {
-      showToast('还没有留言，先写一条吧');
-      return;
-    }
-
-    var doc = buildDocx({
-      title: '留言记录',
-      owner: '李赫然 · LHR_Web',
-      when: stamp(Date.now()),
-      items: items.map(function (n) {
-        return {
-          text: n.text,
-          time: stamp(n.at),
-          deleted: !!n.deleted,
-          deletedAt: n.deleted ? stamp(n.deletedAt || n.at) : ''
-        };
-      })
-    });
-
-    var blob = new Blob([doc], {
-      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-    });
-    var url = URL.createObjectURL(blob);
-    var link = document.createElement('a');
-    link.href = url;
-    link.download = '留言记录_' + fileStamp() + '.docx';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-
-    showToast('已导出 ' + items.length + ' 条留言');
-  });
-
-  /* ---------- 绑定一个固定文件，自动写入 ---------- */
-  var DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-  var bindBtn = document.getElementById('bind-file');
-  var bindState = document.getElementById('bind-state');
-  var hasPicker = typeof window.showSaveFilePicker === 'function';
-  var boundHandle = null;
-
-  function idb() {
-    return new Promise(function (resolve, reject) {
-      var req = indexedDB.open('lhr-web', 1);
-      req.onupgradeneeded = function () { req.result.createObjectStore('handles'); };
-      req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { reject(req.error); };
-    });
-  }
-
-  function idbGet(key) {
-    return idb().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var t = db.transaction('handles', 'readonly').objectStore('handles').get(key);
-        t.onsuccess = function () { resolve(t.result || null); };
-        t.onerror = function () { reject(t.error); };
-      });
-    });
-  }
-
-  function idbSet(key, value) {
-    return idb().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var t = db.transaction('handles', 'readwrite').objectStore('handles').put(value, key);
-        t.onsuccess = function () { resolve(true); };
-        t.onerror = function () { reject(t.error); };
-      });
-    });
-  }
-
-  function docFor(items) {
-    return buildDocx({
-      title: '留言记录',
-      owner: '李赫然 · LHR_Web',
-      when: stamp(Date.now()),
-      items: items.slice().sort(function (a, b) { return a.at - b.at; })
-                  .map(function (n) {
-                    return {
-                      text: n.text,
-                      time: stamp(n.at),
-                      deleted: !!n.deleted,
-                      deletedAt: n.deleted ? stamp(n.deletedAt || n.at) : ''
-                    };
-                  })
-    });
-  }
-
-  function paintBind() {
-    if (!hasPicker) {
-      bindState.textContent = '当前浏览器不支持自动写入；用 Chrome 或 Edge 桌面版打开这个文件，就能绑定一个 Word 文档。';
-      bindBtn.textContent = '绑定文件';
-      return;
-    }
-    bindBtn.hidden = false;
-    if (boundHandle) {
-      bindState.textContent = '已绑定：' + boundHandle.name + '　每次保存都会自动写进去。';
-      bindBtn.textContent = '更换文件';
-    } else {
-      bindState.textContent = '留言暂存在本机；绑定一个 Word 文件后，每次保存都会写进那个文件。';
-      bindBtn.textContent = '绑定文件';
-    }
-  }
-
-  async function ensurePerm(handle) {
-    var opts = { mode: 'readwrite' };
-    if ((await handle.queryPermission(opts)) === 'granted') { return true; }
-    return (await handle.requestPermission(opts)) === 'granted';
-  }
-
-  async function syncBound(items, quiet) {
-    if (!boundHandle) { return; }
-    try {
-      if (!(await ensurePerm(boundHandle))) {
-        showToast('没有写入权限，点「更换文件」重新授权');
-        return;
-      }
-      var stream = await boundHandle.createWritable();
-      await stream.write(new Blob([docFor(items)], { type: DOCX_TYPE }));
-      await stream.close();
-      if (!quiet) { showToast('已写入 ' + boundHandle.name); }
-    } catch (err) {
-      showToast('写入失败：如果这个文件正在 Word 里打开，先关掉再试');
-    }
-  }
-
-  bindBtn.addEventListener('click', async function () {
-      if (!hasPicker) {
-        showToast('当前浏览器不支持，请用 Chrome 打开这个文件');
-        return;
-      }
-      try {
-        var handle = await window.showSaveFilePicker({
-          suggestedName: '留言记录.docx',
-          types: [{
-            description: 'Word 文档',
-            accept: { 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'] }
-          }]
-        });
-        boundHandle = handle;
-        await idbSet('doc', handle);
-        await syncBound(readNotes());
-        paintBind();
-        showToast('已绑定，之后会自动写入');
-      } catch (err) {
-        if (err && err.name === 'AbortError') { return; }
-        showToast('没能绑定这个文件，换个位置再试');
-      }
-  });
-
-  if (hasPicker) {
-    idbGet('doc').then(function (handle) {
-      if (handle) { boundHandle = handle; }
-      paintBind();
-    }).catch(function () { paintBind(); });
-  } else {
-    paintBind();
-  }
-
-  /* ---------- 复制 ---------- */
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        showToast('已复制');
-      }).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-
-    function fallbackCopy() {
-      var box = document.createElement('textarea');
-      box.value = text;
-      box.style.position = 'fixed';
-      box.style.opacity = '0';
-      document.body.appendChild(box);
-      box.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-      document.body.removeChild(box);
-      showToast(ok ? '已复制' : '复制失败，手动选一下吧');
-    }
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
-    btn.addEventListener('click', function () {
-      copyText(btn.getAttribute('data-copy'));
-    });
-  });
 
   /* ---------- 点击涟漪 ---------- */
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
