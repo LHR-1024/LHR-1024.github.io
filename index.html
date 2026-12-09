@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>李赫然 · 个人主页</title>
-<meta name="description" content="李赫然的个人主页：首页、关于我、联系我，还有一块留言板。">
+<meta name="description" content="李赫然的个人主页：首页、关于我、联系我。">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACy0lEQVR42r2Xv2tUQRDHP7O7d5e75Ez8hSGFoqIEURsbIYiFhYhNFCGFvaD+C6IGsUvQQgz4J4igIFrZWFgpFlaCYKUGFWNCkrskt7tj8Z5JCMnl5e5eBh6PN7zd/e7Od76zI4BMDjNactxYDOxUMORoArFk+Vv3PB54wR37/RKjfSVu1wIVBSF/kwiVviJnfx9F5McwNWsoNRQx2wOACFoQNCgLDqHs8z73NWZAvCICFQOosP32f01HlmOXDBBVWwLiMv0VNNO5dh5Auq50VzfdvdbmWgKxMQBj0flA782HlIdGIAawbiVgmh57DGAMs0/vMfd8AtNjE1/bAFTBQunkOczO/k0nKh47A88msvElEwARiLDw4RXlYhliwOw9gLhigm9hjjD9C9EIRlj69Abs1skoPy7RfEQAig4i7HnwkcL+EwDU3z1l6v5VTNVB9OiSR2weWeAEvIe4ZncaEr8PEBVx0lIqmkz5LbJObFOf2OSdqw5sGCVd9aS8MaviEHynAGTUVq/Eul/+NpXNdbYzAERQr9jdA1TPX0N27CFMfmH+9QSEBojmDMBYtO7pOj1Mz8idZffC+5f4b1+RogGNOYcAkkWChxib8GarAERAzPp+6xLSiSQiJCaV67jhjrcGICWWNkKqAyuTamOROONBfXLRmwFdnO9gGoqAV0zfbuy+gxAUKXWvDOw/TPeFK0jZJCScDxQHh1bGatsADLoU6L3+hK7TlxOh+V/9UIqDQ+y6NbTOha+R6FvGiti8Ghqw/YdWcSFDpTOF5czI8r/b7NJWe/2I0qmLCbNNhhtHKt1x+ifxzyTimlfI5tVQQOvJPbolfSq3q4QKUrGt60IGHrhUMaSdSdrsEZopdX6mqwDUnBBj5sztTGvmhAjUjMJYtYBxwrY1SE6QagGjMGbHP/P29xFMl+V4ULrIuUFN2/Op2QbjAy+4+w8aAgcpBOuefwAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="preconnect" href="https://sf3-scmcdn-cn.feishucdn.com" crossorigin>
@@ -243,81 +243,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .btn.ghost:hover { background: rgba(201, 102, 31, .09); }
 
-/* ===== 留言板 ===== */
-.notes {
-  margin-top: 22px;
-  padding: 20px 20px 18px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: #FFFDF6;
-}
-
-.notes[hidden] { display: none; }
-
-.notes-label {
-  margin: 0 0 12px;
-  color: var(--ink-2);
-  font-size: 14px;
-}
-
-.notes textarea {
-  width: 100%;
-  min-height: 96px;
-  padding: 12px 13px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px;
-  line-height: 1.7;
-  resize: vertical;
-}
-.notes textarea::placeholder { color: var(--muted); }
-
-.notes-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 12px;
-}
-
+/* ===== 通用提示与链接按钮（时间轴复用） ===== */
 .notes-hint {
   margin: 10px 0 0;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
 }
-
-.notes-list {
-  margin: 18px 0 0;
-  padding: 16px 0 0;
-  border-top: 1px dashed var(--rule-deep);
-  list-style: none;
-}
-
-.notes-list li {
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--rule);
-}
-.notes-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-
-.notes-body {
-  margin: 0;
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-size: 15px;
-}
-
-.notes-foot {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.notes-time { color: var(--muted); font-size: 12.5px; }
 
 .linkbtn {
   padding: 2px 4px;
@@ -330,21 +262,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
 .linkbtn:hover { color: var(--clay); }
-
-.bind-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.notes-empty {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
 
 /* ===== 关于我 ===== */
 .sec-title {
@@ -528,17 +447,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .view, .ripple, .toast { animation: none !important; transition: none !important; }
   .ripple { display: none; }
 }
-
-/* ===== 内嵌小游戏：拾光者 ===== */
-.view.game-on{padding-top:22px}
-.game-intro{margin:0 0 16px;color:var(--ink-2);font-size:14px;line-height:1.8}
-.game-frame-wrap{position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/10;min-height:420px;
-  border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#070b1c;
-  box-shadow:0 14px 44px rgba(59,46,37,.22)}
-.game-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#070b1c}
-.game-note{margin:14px auto 0;max-width:960px;color:var(--muted);font-size:12.5px;line-height:1.8}
-.game-note b{color:var(--clay-dark)}
-@media(max-width:600px){.game-frame-wrap{min-height:520px;aspect-ratio:auto}}
 </style>
 </head>
 <body>
@@ -553,7 +461,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     <a href="#home" id="nav-home">首页</a>
     <a href="#about" id="nav-about">关于我</a>
     <a href="#contact" id="nav-contact">联系我</a>
-    <a href="#game" id="nav-game">拾光者</a>
   </nav>
 </header>
 
@@ -567,24 +474,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
       <p class="hero-meta">2014.7.22 <span class="dash">—</span> ?</p>
       <p class="hero-note">时间轴上空余的部分 由我自己来书写</p>
       <div class="hero-actions">
-        <button class="btn" type="button" id="open-notes">给我留言</button>
         <a class="btn ghost" href="#about">看看我的经历</a>
       </div>
     </div>
 
-    <div class="notes" id="notes" hidden>
-      <label class="notes-label" for="note-input">想对我说点什么？</label>
-      <textarea id="note-input" placeholder="写一句给我吧，长短都行。"></textarea>
-      <div class="notes-row">
-        <button class="btn" type="button" id="save-note">保存留言</button>
-        <button class="btn ghost" type="button" id="export-doc">存成 Word 文档</button>
-      </div>
-      <p class="notes-hint" id="bind-state" hidden>留言暂存在本机；绑定一个 Word 文件后，每次保存都会写进那个文件。</p>
-      <div class="bind-line" id="bind-row" hidden>
-        <button class="linkbtn" type="button" id="bind-file">绑定文件</button>
-      </div>
-      <ul class="notes-list" id="notes-list"></ul>
-    </div>
   </section>
 
   <!-- ===== 视图：关于我 ===== -->
@@ -636,8 +529,20 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     </div>
   </section>
 
+</main>
+
+<footer class="footer">
+  <span>© LHR_Web</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
   /* ---------- 视图切换 ---------- */
-  var views = { home: null, about: null, contact: null, game: null };
+  var views = { home: null, about: null, contact: null };
   Object.keys(views).forEach(function (key) {
     views[key] = document.getElementById(key);
   });
@@ -657,7 +562,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
       else { link.removeAttribute('aria-current'); }
     });
     window.scrollTo(0, 0);
-    if (key === "game" && typeof mountGame === "function") { mountGame(); }
   }
 
   window.addEventListener('hashchange', render);
@@ -730,8 +634,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   var tlTools = document.getElementById('tl-tools');
   var cPhone = document.getElementById('contact-phone');
   var cEmail = document.getElementById('contact-email');
-  var bindRow = document.getElementById('bind-row');
-  var bindHint = document.getElementById('bind-state');
   var devBtn = document.getElementById('dev-toggle');
 
   function editField(el, apply) {
@@ -851,8 +753,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     });
 
     tlTools.hidden = !devMode;
-    if (bindRow) { bindRow.hidden = !devMode; }
-    if (bindHint) { bindHint.hidden = !devMode; }
   }
 
   function paintDevBtn() {
@@ -914,6 +814,36 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
   }
+
+  /* ---------- 复制 ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('已复制');
+      }).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+
+    function fallbackCopy() {
+      var box = document.createElement('textarea');
+      box.value = text;
+      box.style.position = 'fixed';
+      box.style.opacity = '0';
+      document.body.appendChild(box);
+      box.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(box);
+      showToast(ok ? '已复制' : '复制失败，手动选一下吧');
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+    btn.addEventListener('click', function () {
+      copyText(btn.getAttribute('data-copy'));
+    });
+  });
 
   /* ---------- 点击涟漪 ---------- */
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
