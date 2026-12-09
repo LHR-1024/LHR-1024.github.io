@@ -156,10 +156,26 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   margin-top: 12px;
 }
 
-[contenteditable="true"] {
+[contenteditable="true"],
+[contenteditable="plaintext-only"] {
   outline: 1px dashed rgba(201, 102, 31, .45);
   outline-offset: 4px;
   border-radius: 2px;
+  /* 编辑态与页面正文样式保持一致；颜色由下方 :not(a) 规则单独处理 */
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  -webkit-user-modify: read-write-plaintext-only;
+}
+/* 非链接的可编辑元素继承正文色；<a> 保留自身链接色，保证编辑态与显示态一致 */
+[contenteditable]:not(a) { color: inherit; }
+[contenteditable] * {
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-decoration: inherit;
 }
 
 /* ===== 版面 ===== */
@@ -472,7 +488,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     <img class="hero-avatar" src="data:image/png;base64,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" alt="李赫然的头像" width="128" height="128">
       <h1 class="hero-name">李赫然</h1>
       <p class="hero-meta">2014.7.22 <span class="dash">—</span> ?</p>
-      <p class="hero-note">时间轴上空余的部分 由我自己来书写</p>
       <div class="hero-actions">
         <a class="btn ghost" href="#about">看看我的经历</a>
       </div>
@@ -483,7 +498,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   <!-- ===== 视图：关于我 ===== -->
   <section class="view" id="about" hidden>
     <h2 class="sec-title">关于我</h2>
-    <p class="sec-lede">一条还很短的线，先记下走过的地方。</p>
 
     <div class="timeline" role="list" id="timeline"></div>
 
@@ -497,7 +511,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   <!-- ===== 视图：联系我 ===== -->
   <section class="view" id="contact" hidden>
     <h2 class="sec-title">联系我</h2>
-    <p class="sec-lede">两种都能找到我，电话更快一点。</p>
 
     <div class="cards">
       <div class="card">
@@ -576,15 +589,14 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     hero: {
       name: '李赫然',
       meta: '2014.7.22 — ?',
-      note: '时间轴上空余的部分 由我自己来书写'
     },
     timeline: [
-      { date: '2014.7.22', title: '故事的起点', desc: '档案从这一天记起，后面接着写。', href: '' },
-      { date: '小学', title: '青岛上清路小学', desc: '六年，从认字算起。',
+      { date: '2014.7.22', title: '我出生了', desc: '发愤识遍天下字 立志读尽人间书', href: '' },
+      { date: '小学', title: '青岛上清路小学', desc: '故事的开始',
         href: 'https://baike.baidu.com/item/%E9%9D%92%E5%B2%9B%E4%B8%8A%E6%B8%85%E8%B7%AF%E5%B0%8F%E5%AD%A6/10951173' },
-      { date: '初中', title: '青岛第三十七中学', desc: '现在在这里。',
+      { date: '初中', title: '青岛第三十七中学', desc: 风华正茂',
         href: 'https://baike.baidu.com/item/%E5%B1%B1%E4%B8%9C%E7%9C%81%E9%9D%92%E5%B2%9B%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E4%B8%AD%E5%AD%A6/49824109' },
-      { date: '?', title: '未完待续', desc: '还没发生的事，不提前写。', href: '' }
+      { date: '?', title: '未完待续', desc: '天生我材必有用 千金散尽还复来', href: '' }
     ],
     contact: { phone: '18561712310', phoneText: '185 6171 2310', email: '18561712310@163.com' }
   };
@@ -687,15 +699,19 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
       main.appendChild(desc);
 
       if (devMode) {
-        date.setAttribute('contenteditable', 'true');
-        title.setAttribute('contenteditable', 'true');
-        desc.setAttribute('contenteditable', 'true');
+        /* 编辑目标对准真正的文本容器：
+           带链接的标题文本在 <a> 内，直接编辑 <a> 才能继承链接颜色；
+           否则编辑 <p> 本身。plaintext-only 杜绝浏览器注入带样式的标签。 */
+        var titleTarget = (title.firstChild && title.firstChild.nodeName === 'A') ? title.firstChild : title;
+        date.setAttribute('contenteditable', 'plaintext-only');
+        titleTarget.setAttribute('contenteditable', 'plaintext-only');
+        desc.setAttribute('contenteditable', 'plaintext-only');
+        if (titleTarget !== title) {
+          titleTarget.addEventListener('click', function (e) { e.preventDefault(); });
+        }
 
         editField(date, function () { item.date = date.textContent.trim(); });
-        editField(title, function () {
-          item.title = title.textContent.trim();
-          if (item.href) { title.textContent = item.title; renderTimeline(); }
-        });
+        editField(titleTarget, function () { item.title = titleTarget.textContent.trim(); });
         editField(desc, function () { item.desc = desc.textContent.trim(); });
 
         var row = document.createElement('div');
@@ -749,7 +765,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     renderTimeline();
 
     [heroName, heroMeta, heroNote, cPhone, cEmail].forEach(function (el) {
-      el.setAttribute('contenteditable', devMode ? 'true' : 'false');
+      el.setAttribute('contenteditable', devMode ? 'plaintext-only' : 'false');
     });
 
     tlTools.hidden = !devMode;
