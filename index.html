@@ -28,7 +28,7 @@
   --line:       rgba(59, 46, 37, .15);
 }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -73,7 +73,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   align-items: center;
   gap: 9px;
   color: #4A2A0C;
-  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-family: "Yuanti SC", "YouYuan", "幼圆", "Hiragino Maru Gothic ProN", "Quicksand", "PingFang SC", sans-serif;
   font-size: 17px;
   font-weight: 700;
   letter-spacing: .04em;
@@ -122,9 +122,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-weight: 700;
 }
 
-/* ===== 开发者模式 ===== */
-.devbtn {
-  padding: 6px 12px;
+/* ===== 语言切换 ===== */
+.lang-picker { position: relative; }
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
   border: 1px solid rgba(74, 42, 12, .35);
   border-radius: 3px;
   background: rgba(255, 249, 232, .38);
@@ -132,51 +136,68 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font: inherit;
   font-size: 13px;
   cursor: pointer;
+  white-space: nowrap;
 }
-.devbtn:hover { background: rgba(255, 249, 232, .65); }
-.devbtn[data-on="true"] {
+.lang-btn:hover { background: rgba(255, 249, 232, .65); }
+.lang-btn[aria-expanded="true"] {
   background: var(--paper);
   border-color: var(--clay-dark);
   color: var(--clay-dark);
   font-weight: 700;
 }
-
-.dev-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+.lang-btn .globe { width: 15px; height: 15px; flex: none; }
+.lang-btn .caret {
+  width: 9px; height: 9px; flex: none;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .16s ease;
 }
+.lang-btn[aria-expanded="true"] .caret { transform: rotate(225deg) translateY(-2px); }
 
-.tl-tools {
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  min-width: 148px;
+  padding: 5px;
+  background: var(--paper);
+  border: 1px solid var(--rule-deep);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(59, 46, 37, .18);
+}
+.lang-menu[hidden] { display: none; }
+.lang-opt {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-top: 12px;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
 }
+.lang-opt:hover { background: var(--paper-2); }
+.lang-opt[aria-checked="true"] {
+  background: var(--paper-2);
+  color: var(--clay-dark);
+  font-weight: 700;
+}
+.lang-opt .tick { color: var(--clay); font-weight: 700; visibility: hidden; }
+.lang-opt[aria-checked="true"] .tick { visibility: visible; }
 
-[contenteditable="true"],
-[contenteditable="plaintext-only"] {
-  outline: 1px dashed rgba(201, 102, 31, .45);
-  outline-offset: 4px;
-  border-radius: 2px;
-  /* 编辑态与页面正文样式保持一致；颜色由下方 :not(a) 规则单独处理 */
-  font: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  text-align: inherit;
-  text-transform: inherit;
-  -webkit-user-modify: read-write-plaintext-only;
-}
-/* 非链接的可编辑元素继承正文色；<a> 保留自身链接色，保证编辑态与显示态一致 */
-[contenteditable]:not(a) { color: inherit; }
-[contenteditable] * {
-  font: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  text-decoration: inherit;
-}
+/* ===== 拉丁字母语言：意大利斜体 ===== */
+html.font-italic body { font-style: italic; }
+html.font-italic h1, html.font-italic h2, html.font-italic .serif,
+html.font-italic .sec-title, html.font-italic .tl-title, html.font-italic .brand { font-style: italic; }
 
 /* ===== 版面 ===== */
 .wrap {
@@ -186,6 +207,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 .view { animation: fade .18s ease-out; }
+.view + .view { margin-top: 208px; }
+section[id] { scroll-margin-top: 92px; }
 .view[hidden] { display: none; }
 
 @keyframes fade {
@@ -267,23 +290,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   line-height: 1.6;
 }
 
-.linkbtn {
-  padding: 2px 4px;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.linkbtn:hover { color: var(--clay); }
-
 /* ===== 关于我 ===== */
 .sec-title {
-  margin: 0 0 6px;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--rule-deep);
   font-size: 26px;
   font-weight: 700;
   letter-spacing: .03em;
@@ -313,7 +324,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: 12.5px;
   line-height: 20px;
   text-align: right;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .tl-axis {
@@ -347,7 +360,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   box-shadow: 0 0 0 3px var(--paper-2);
 }
 
-.timeline > .tl-axis:last-of-type::before { display: none; }
+.timeline > .tl-axis.tl-axis-last::before { display: none; }
 
 .tl-main { min-width: 0; }
 
@@ -516,11 +529,29 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
     <img class="avatar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEt0lEQVR42u2bTWhcVRTHf+fcN19JWtra2iZRKfiBxZUVqYjWhSIiIk2tiCK2K6EgQhfiqnQh4kKoS6WrtgtBqG2xCzfdCG6kaHFhQRT8qKaVYr/SaTJ5797j4s44SUzTNjMZJzPvwCMzkzfDPf97zv/+z7nvioEIGMBfY+xIlN1p4JEAKwGhN8yccMUJ300HPh45xhEAAxHbh/5whmSt50DFsTMY1AIEo6dMBUoa/05mHFy/jjcZxgvAn9s4NDzAG+eu4wERQelBMyMANjKAG5/k0Ogxdsn4NrYPFfh8IiMTSOgPywYTkmueMQ3CHm8Y1puzPn8oIMEwAnsSgYdrARHpGcK7uQmuFgDYrAKDvUZ4t2IhLn9DSp9bDkAOQA5ADkBfW/uUn7RJRpgtMwBE4qB9GwYugCpYWCYACFhqiIKUK7HAbEVQWiBUa0ihc4X44gEQxVIjWX8Pq9/5DF0z0loqhDjrU6e+4MonbyMF6UgkLB4AVWwyo7L1FQoPbGnbgAaff4vqif1kf/yCFJc+HbTVFNBVGyB4yKbjYFu5ggcLuFUbIGsjsS4pCTZY22w2g4ve2AEL87B9nUwbpCrLgQQN/N9nQV28boM/5ncwBqS/OA6uM0vi4gEIHh0QJr/6lOKmJ3Fr746IiII33Oh96ODqOStDfJ2d/5lw9RLiGu3YRvQYU6dOkJ37HSl2hgRlfAxrhQPIwFKgUPfPgV2DO947Qvmxl2JeN6Kj/vrSBy9SPXkCXQn4Gb9lQApSWS5CyIBEkMIMtlYHBR8j4YbUW0AKgiQO1M/+X1EjUMtGCZqB+Tnv7ebImc1/r3XO+bwYygHIAcgByBsiXT9CkSgSZmqpNgqk7gZAFXzAUuNfuaZElciMz3oSAAG7HtAVZZKRu5DyEBYCVr1Edv5s1FmOlkHoTgDUYZOegWdeY8Xr7+PWjEJSiBkwPUXt+5Nc/vBVLK3WU2PxKHQnCdbL4aHt7+Lu3AiuWWlKsUz50RdINj6I1SymSe+lgIGCpbVms6RRW4RAy73HZUOCItHxWY0WWbjQynVADkAOQA5Ax0lQXbMDrA6cLNzSVl24kSoC2j6mX3IArOqbjRzNsCpYOn3j+ycnCBMexDd7gnNVYAqErNsBEPBGacvTsStsFme1FkiG751RzDRujxk39PJeKlt3QrKAlg2GG7l/1ve6CwB1WNVTfvw51uz9cgGMdE5lB8VNT8Cm260Iuw0AESyD4kNPxZlPa+CS+XnhP7Prm7s/Nn9gYTf5ja5IAYnaHCE675Jbjp6Wa4WuAMAaet3ALz1hxcgwcIWWi6DWdYAZksD0ma9jnhfLzShYqksTcAVC9TL+/G/QhmcIWtsaQyAYpc3PxgckbKnX7riRkv70DemvP9b3D+3/BKCxrnd2Q0eKICVpCxe0RQjJoEOkgw+bh9C2xmh7pHDo7H5eXgzlAOQA5ADkALQLADOuqfSh49HnCRXhdEkxDN833hu+pJgZp9WE/SoIQv+cHRNMBUH5SEePcnwi5fBwhcQMXz9e2psTbwQz/HCFZCLl8OhRjovtQzmHu3CBA6WEXf1weLqWcXBd4/D0zOPz42PsKCq7sx48Pq9wNVG+nXt8/h+zLelE9jlnLwAAAABJRU5ErkJggg==" alt="李赫然的头像" width="26" height="26">
     <span>LHR_Web</span>
   </a>
-  <button class="devbtn" type="button" id="dev-toggle" data-on="false">开发者模式</button>
+  <div class="lang-picker" id="lang-picker">
+    <button class="lang-btn" type="button" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="语言 / Language">
+      <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18M12 3c2.6 2.7 4 6 4 9s-1.4 6.3-4 9c-2.6-2.7-4-6-4-9s1.4-6.3 4-9Z"/>
+      </svg>
+      <span id="lang-label">简体中文</span>
+      <span class="caret" aria-hidden="true"></span>
+    </button>
+    <div class="lang-menu" id="lang-menu" role="menu" hidden>
+      <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh" aria-checked="true"><span>简体中文</span><span class="tick">✓</span></button>
+      <button class="lang-opt" type="button" role="menuitemradio" data-lang="en" aria-checked="false"><span>English</span><span class="tick">✓</span></button>
+      <button class="lang-opt" type="button" role="menuitemradio" data-lang="zh-TW" aria-checked="false"><span>繁體中文</span><span class="tick">✓</span></button>
+      <button class="lang-opt" type="button" role="menuitemradio" data-lang="ja" aria-checked="false"><span>日本語</span><span class="tick">✓</span></button>
+      <button class="lang-opt" type="button" role="menuitemradio" data-lang="ko" aria-checked="false"><span>한국어</span><span class="tick">✓</span></button>
+      <button class="lang-opt" type="button" role="menuitemradio" data-lang="fr" aria-checked="false"><span>Français</span><span class="tick">✓</span></button>
+      <button class="lang-opt" type="button" role="menuitemradio" data-lang="es" aria-checked="false"><span>Español</span><span class="tick">✓</span></button>
+    </div>
+  </div>
   <nav class="nav" aria-label="页面导航">
-    <a href="#home" id="nav-home">首页</a>
-    <a href="#about" id="nav-about">关于我</a>
-    <a href="#contact" id="nav-contact">联系我</a>
+    <a href="#home" id="nav-home" data-i18n="nav.home">首页</a>
+    <a href="#about" id="nav-about" data-i18n="nav.about">关于我</a>
+    <a href="#contact" id="nav-contact" data-i18n="nav.contact">联系我</a>
   </nav>
 </header>
 
@@ -528,36 +559,31 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   <!-- ===== 视图：首页 ===== -->
   <section class="view" id="home">
+    <h2 class="sec-title" data-i18n="sec.home">首页</h2>
     <div class="hero">
     <img class="hero-avatar" src="data:image/png;base64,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" alt="李赫然的头像" width="128" height="128">
-      <h1 class="hero-name">李赫然</h1>
+      <h1 class="hero-name" data-i18n="hero.name">李赫然</h1>
       <p class="hero-meta">2014.7.22 <span class="dash">—</span> ?</p>
       <p class="hero-note"></p>
       <div class="hero-actions">
-        <a class="btn ghost" href="#about">看看我的经历</a>
+        <a class="btn ghost" href="#about" data-i18n="hero.cta">看看我的经历</a>
       </div>
     </div>
 
   </section>
 
   <!-- ===== 视图：关于我 ===== -->
-  <section class="view" id="about" hidden>
-    <h2 class="sec-title">关于我</h2>
-    <p class="sec-lede">一条还很短的线，先记下走过的地方。</p>
+  <section class="view" id="about">
+    <h2 class="sec-title" data-i18n="sec.about">关于我</h2>
+    <p class="sec-lede" data-i18n="sec.lede">一条还很短的线，先记下走过的地方。</p>
 
     <div class="timeline" role="list" id="timeline"></div>
-
-    <div class="tl-tools" id="tl-tools" hidden>
-      <button class="btn ghost" type="button" id="add-tl">＋ 添加一段</button>
-      <span class="notes-hint">改动会自动存在本机</span>
-    </div>
 
   </section>
 
   <!-- ===== 视图：联系我 ===== -->
-  <section class="view" id="contact" hidden>
-    <h2 class="sec-title">联系我</h2>
-    <p class="sec-lede">两种都能找到我，电话更快一点。</p>
+  <section class="view" id="contact">
+    <h2 class="sec-title" data-i18n="sec.contact">联系我</h2>
 
     <div class="cards">
       <div class="card">
@@ -565,11 +591,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
           <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6.5 3.5h3l1.5 4-2 1.6a11 11 0 0 0 5.4 5.4L16 12.5l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/>
           </svg>
-          <span>电话</span>
+          <span data-i18n="contact.phoneLabel">电话</span>
         </div>
         <a class="card-value" id="contact-phone" href="tel:18561712310">185 6171 2310</a>
         <div class="card-actions">
-          <button class="btn ghost" type="button" data-copy="18561712310">复制号码</button>
+          <button class="btn ghost" type="button" data-copy="18561712310" data-i18n="contact.copyPhone">复制号码</button>
         </div>
       </div>
 
@@ -579,11 +605,11 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
             <rect x="3" y="5.5" width="18" height="13" rx="1.5"/>
             <path d="m3.8 6.8 8.2 6 8.2-6"/>
           </svg>
-          <span>邮箱</span>
+          <span data-i18n="contact.emailLabel">邮箱</span>
         </div>
-        <a class="card-value" id="contact-email" href="mailto:18561712310@163.com">18561712310@163.com</a>
+        <a class="card-value" id="contact-email" href="mailto:lhr_web.exclusive@qq.com">lhr_web.exclusive@qq.com</a>
         <div class="card-actions">
-          <button class="btn ghost" type="button" data-copy="18561712310@163.com">复制邮箱</button>
+          <button class="btn ghost" type="button" data-copy="lhr_web.exclusive@qq.com" data-i18n="contact.copyEmail">复制邮箱</button>
         </div>
       </div>
     </div>
@@ -601,147 +627,256 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 (function () {
   'use strict';
 
-  /* ---------- 视图切换 ---------- */
-  var views = { home: null, about: null, contact: null };
-  Object.keys(views).forEach(function (key) {
-    views[key] = document.getElementById(key);
+  /* ---------- 单页锚点导航 ----------
+     所有内容都在同一页，导航只需滚动到对应区块；原生锚点 + JS 主动滚动双保险，
+     不依赖 WebView 中可能不触发的 hashchange。 */
+  var sections = { home: null, about: null, contact: null };
+  Object.keys(sections).forEach(function (key) {
+    sections[key] = document.getElementById(key);
   });
 
-  function currentKey() {
-    var key = (location.hash || '#home').replace('#', '');
-    return views[key] ? key : 'home';
-  }
-
-  function render() {
-    var key = currentKey();
-    Object.keys(views).forEach(function (name) {
-      var on = name === key;
-      views[name].hidden = !on;
+  function markActive(key) {
+    Object.keys(sections).forEach(function (name) {
       var link = document.getElementById('nav-' + name);
-      if (on) { link.setAttribute('aria-current', 'page'); }
+      if (!link) { return; }
+      if (name === key) { link.setAttribute('aria-current', 'page'); }
       else { link.removeAttribute('aria-current'); }
     });
-    window.scrollTo(0, 0);
   }
 
-  window.addEventListener('hashchange', render);
-  window.addEventListener('pageshow', render);
+  function goTo(key) {
+    var el = sections[key];
+    if (!el) { return; }
+    markActive(key);
+    if (location.hash !== '#' + key) {
+      try { history.replaceState(null, '', '#' + key); }
+      catch (err) { location.hash = key; }
+    }
+    if (el.scrollIntoView) {
+      try { el.scrollIntoView({ block: 'start' }); return; }
+      catch (err) {}
+    }
+    window.scrollTo(0, el.offsetTop - 92);
+  }
 
-  /* 手机 WebView 中 hashchange 可能不触发，点击链接时显式切换，保证跳转可靠 */
-  Object.keys(views).forEach(function (key) {
-    var link = document.getElementById('nav-' + key);
-    if (!link) { return; }
+  /* 站内所有 hash 链接统一走锚点滚动：导航、Logo、首页 CTA */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (link) {
     link.addEventListener('click', function (e) {
-      if (location.hash !== '#' + key) {
-        e.preventDefault();
-        location.hash = key;
-      }
-      render();
+      var key = link.getAttribute('href').replace('#', '');
+      if (!sections[key]) { return; }
+      e.preventDefault();
+      goTo(key);
     });
   });
 
-  var brandLink = document.querySelector('.brand');
-  if (brandLink) {
-    brandLink.addEventListener('click', function (e) {
-      e.preventDefault();
-      location.hash = 'home';
-      render();
-    });
-  }
+  var initialKey = (location.hash || '').replace('#', '');
+  if (!sections[initialKey]) { initialKey = 'home'; }
+  markActive(initialKey);
+  window.addEventListener('load', function () {
+    if (location.hash && sections[initialKey]) { goTo(initialKey); }
+  });
 
-  render();
-
-  /* ---------- 页面内容与开发者模式 ---------- */
-  var CONTENT_KEY = 'lhr.content.v1';
-  var DEV_PASSWORD = 'LHR_Web';
-  var devMode = false;
-
-  var DEFAULT_CONTENT = {
-    hero: {
-      name: '李赫然',
-      meta: '2014.7.22 — ?',
-      note: ''
-    },
+  /* ---------- 页面内容（静态） ---------- */
+  var DATA = {
+    hero: { name: '李赫然', meta: '2014.7.22 — ?' },
     timeline: [
-      { date: '2014.7.22', title: '出生', desc: '发奋识遍天下字 立志读尽人间书', href: '' },
+      { date: '2014.7.22', title: '出生', desc: '发奋识遍天下字 立志读尽人间书', href: '',
+        dateEn: '2014.7.22', titleEn: 'Born', descEn: 'Resolved to read every word under heaven, and every book in the world.',
+        dateTW: '2014.7.22', titleTW: '出生', descTW: '發奮識遍天下字 立志讀盡人間書',
+        dateJa: '2014.7.22', titleJa: '誕生', descJa: '天下の文字をすべて読み、世間の書をすべて読もうと立志した。',
+        dateKo: '2014.7.22', titleKo: '출생', descKo: '천하의 글자를 다 읽고, 세상의 책을 다 읽겠다 뜻을 세웠다.',
+        dateFr: '2014.7.22', titleFr: 'Naissance', descFr: "Déterminé à lire chaque mot du monde et chaque livre de l'univers.",
+        dateEs: '2014.7.22', titleEs: 'Nacimiento', descEs: 'Decidido a leer cada palabra del mundo y cada libro del universo.' },
       { date: '小学', title: '青岛上清路小学', desc: '故事的开始',
-        href: 'https://baike.baidu.com/item/%E9%9D%92%E5%B2%9B%E4%B8%8A%E6%B8%85%E8%B7%AF%E5%B0%8F%E5%AD%A6/10951173' },
+        href: 'https://baike.baidu.com/item/%E9%9D%92%E5%B2%9B%E4%B8%8A%E6%B8%85%E8%B7%AF%E5%B0%8F%E5%AD%A6/10951173',
+        dateEn: 'Primary school', titleEn: 'Qingdao Shangqing Road Primary School', descEn: 'Where the story began.',
+        dateTW: '小學', titleTW: '青島上清路小學', descTW: '故事的開始',
+        dateJa: '小学校', titleJa: '青島上清路小学校', descJa: '物語の始まり。',
+        dateKo: '초등학교', titleKo: '칭다오 상칭루 초등학교', descKo: '이야기의 시작.',
+        dateFr: 'École primaire', titleFr: 'École primaire de Qingdao Shangqing Road', descFr: "Là où l'histoire a commencé.",
+        dateEs: 'Primaria', titleEs: 'Escuela Primaria de Qingdao Shangqing Road', descEs: 'Donde empezó la historia.' },
       { date: '初中', title: '青岛第三十七中学', desc: '正值青春',
-        href: 'https://baike.baidu.com/item/%E5%B1%B1%E4%B8%9C%E7%9C%81%E9%9D%92%E5%B2%9B%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E4%B8%AD%E5%AD%A6/49824109' },
-      { date: '?', title: '未完待续', desc: '', href: '' }
+        href: 'https://baike.baidu.com/item/%E5%B1%B1%E4%B8%9C%E7%9C%81%E9%9D%92%E5%B2%9B%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E4%B8%AD%E5%AD%A6/49824109',
+        dateEn: 'Middle school', titleEn: 'Qingdao No.37 Middle School', descEn: 'In the prime of youth.',
+        dateTW: '國中', titleTW: '青島第三十七中學', descTW: '正值青春',
+        dateJa: '中学校', titleJa: '青島第三十七中学校', descJa: '青春のさなか。',
+        dateKo: '중학교', titleKo: '칭다오 제37중학교', descKo: '한창 청춘입니다.',
+        dateFr: 'Collège', titleFr: 'Collège n°37 de Qingdao', descFr: 'En pleine jeunesse.',
+        dateEs: 'Secundaria', titleEs: 'Instituto n.º 37 de Qingdao', descEs: 'En plena juventud.' },
+      { date: '?', title: '未完待续', desc: '', href: '',
+        dateEn: '?', titleEn: 'To be continued', descEn: '',
+        dateTW: '?', titleTW: '未完待續', descTW: '',
+        dateJa: '?', titleJa: 'つづく', descJa: '',
+        dateKo: '?', titleKo: '계속 이어집니다', descKo: '',
+        dateFr: '?', titleFr: 'À suivre', descFr: '',
+        dateEs: '?', titleEs: 'Continuará', descEs: '' }
     ],
-    contact: { phone: '18561712310', phoneText: '185 6171 2310', email: '18561712310@163.com' }
+    contact: { phone: '18561712310', phoneText: '185 6171 2310', email: 'lhr_web.exclusive@qq.com' }
   };
 
-  function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+  var I18N = {
+    zh: {
+      'lang.label': '简体中文',
+      'nav.home': '首页', 'nav.about': '关于我', 'nav.contact': '联系我',
+      'sec.home': '首页', 'sec.about': '关于我', 'sec.lede': '一条还很短的线，先记下走过的地方。', 'sec.contact': '联系我',
+      'hero.name': '李赫然', 'hero.cta': '看看我的经历',
+      'contact.phoneLabel': '电话', 'contact.emailLabel': '邮箱',
+      'contact.copyPhone': '复制号码', 'contact.copyEmail': '复制邮箱',
+      'toast.copied': '已复制', 'toast.copyFail': '复制失败，手动选一下吧',
+      'doc.title': '李赫然 · 个人主页'
+    },
+    en: {
+      'lang.label': 'English',
+      'nav.home': 'Home', 'nav.about': 'About', 'nav.contact': 'Contact',
+      'sec.home': 'Home', 'sec.about': 'About', 'sec.lede': 'A short line so far — a record of the places I have been.', 'sec.contact': 'Contact',
+      'hero.name': 'Li Heran', 'hero.cta': 'Explore my journey',
+      'contact.phoneLabel': 'Phone', 'contact.emailLabel': 'Email',
+      'contact.copyPhone': 'Copy number', 'contact.copyEmail': 'Copy email',
+      'toast.copied': 'Copied', 'toast.copyFail': 'Copy failed — select it manually',
+      'doc.title': 'Li Heran · Personal Homepage'
+    },
+    'zh-TW': {
+      'lang.label': '繁體中文',
+      'nav.home': '首頁', 'nav.about': '關於我', 'nav.contact': '聯絡我',
+      'sec.home': '首頁', 'sec.about': '關於我', 'sec.lede': '一條還很短的線，先記下走過的地方。', 'sec.contact': '聯絡我',
+      'hero.name': '李赫然', 'hero.cta': '看看我的經歷',
+      'contact.phoneLabel': '電話', 'contact.emailLabel': '電子郵件',
+      'contact.copyPhone': '複製號碼', 'contact.copyEmail': '複製信箱',
+      'toast.copied': '已複製', 'toast.copyFail': '複製失敗，請手動選取',
+      'doc.title': '李赫然 · 個人主頁'
+    },
+    ja: {
+      'lang.label': '日本語',
+      'nav.home': 'ホーム', 'nav.about': '私について', 'nav.contact': 'お問い合わせ',
+      'sec.home': 'ホーム', 'sec.about': '私について', 'sec.lede': 'まだ短い道のりです。歩んだ場所を記しておきます。', 'sec.contact': 'お問い合わせ',
+      'hero.name': '李赫然', 'hero.cta': '私の歩みを見る',
+      'contact.phoneLabel': '電話', 'contact.emailLabel': 'メール',
+      'contact.copyPhone': '番号をコピー', 'contact.copyEmail': 'メールをコピー',
+      'toast.copied': 'コピーしました', 'toast.copyFail': 'コピーできませんでした。手動で選択してください',
+      'doc.title': '李赫然 · 個人ホームページ'
+    },
+    ko: {
+      'lang.label': '한국어',
+      'nav.home': '홈', 'nav.about': '소개', 'nav.contact': '연락처',
+      'sec.home': '홈', 'sec.about': '소개', 'sec.lede': '아직 짧은 여정입니다. 걸어온 곳을 기록해 둡니다.', 'sec.contact': '연락처',
+      'hero.name': '이허란', 'hero.cta': '나의 여정 보기',
+      'contact.phoneLabel': '전화', 'contact.emailLabel': '이메일',
+      'contact.copyPhone': '번호 복사', 'contact.copyEmail': '이메일 복사',
+      'toast.copied': '복사됨', 'toast.copyFail': '복사하지 못했습니다. 직접 선택해 주세요',
+      'doc.title': '이허란 · 개인 홈페이지'
+    },
+    fr: {
+      'lang.label': 'Français',
+      'nav.home': 'Accueil', 'nav.about': 'À propos', 'nav.contact': 'Contact',
+      'sec.home': 'Accueil', 'sec.about': 'À propos', 'sec.lede': "Une ligne encore courte — le récit des lieux que j'ai traversés.", 'sec.contact': 'Contact',
+      'hero.name': 'Li Heran', 'hero.cta': 'Découvrir mon parcours',
+      'contact.phoneLabel': 'Téléphone', 'contact.emailLabel': 'E-mail',
+      'contact.copyPhone': 'Copier le numéro', 'contact.copyEmail': "Copier l'e-mail",
+      'toast.copied': 'Copié', 'toast.copyFail': 'Échec de la copie — sélectionnez manuellement',
+      'doc.title': 'Li Heran · Page personnelle'
+    },
+    es: {
+      'lang.label': 'Español',
+      'nav.home': 'Inicio', 'nav.about': 'Sobre mí', 'nav.contact': 'Contacto',
+      'sec.home': 'Inicio', 'sec.about': 'Sobre mí', 'sec.lede': 'Un camino aún corto: un registro de los lugares por los que he pasado.', 'sec.contact': 'Contacto',
+      'hero.name': 'Li Heran', 'hero.cta': 'Descubre mi recorrido',
+      'contact.phoneLabel': 'Teléfono', 'contact.emailLabel': 'Correo',
+      'contact.copyPhone': 'Copiar número', 'contact.copyEmail': 'Copiar correo',
+      'toast.copied': 'Copiado', 'toast.copyFail': 'No se pudo copiar — selecciónalo manualmente',
+      'doc.title': 'Li Heran · Página personal'
+    }
+  };
 
-  function readContent() {
-    var base = cloneObj(DEFAULT_CONTENT);
-    try {
-      var raw = localStorage.getItem(CONTENT_KEY);
-      if (!raw) { return base; }
-      var saved = JSON.parse(raw);
-      if (saved && saved.hero) {
-        if (typeof saved.hero.name === 'string') { base.hero.name = saved.hero.name; }
-        if (typeof saved.hero.meta === 'string') { base.hero.meta = saved.hero.meta; }
-        if (typeof saved.hero.note === 'string') { base.hero.note = saved.hero.note; }
-      }
-      if (saved && Array.isArray(saved.timeline)) {
-        base.timeline = saved.timeline.map(function (t) {
-          return {
-            date: String(t.date || ''),
-            title: String(t.title || ''),
-            desc: String(t.desc || ''),
-            href: String(t.href || '')
-          };
-        });
-      }
-      if (saved && saved.contact) {
-        if (typeof saved.contact.phone === 'string') { base.contact.phone = saved.contact.phone; }
-        if (typeof saved.contact.phoneText === 'string') { base.contact.phoneText = saved.contact.phoneText; }
-        if (typeof saved.contact.email === 'string') { base.contact.email = saved.contact.email; }
-      }
-    } catch (err) { /* 读不到就用默认内容 */ }
-    return base;
-  }
+  var LANGS = ['zh', 'en', 'zh-TW', 'ja', 'ko', 'fr', 'es'];
+  var LATIN_LANGS = ['en', 'fr', 'es'];
+  var HTML_LANG = { zh: 'zh-CN', en: 'en', 'zh-TW': 'zh-TW', ja: 'ja', ko: 'ko', fr: 'fr', es: 'es' };
+  var TL_SUFFIX = { en: 'En', 'zh-TW': 'TW', ja: 'Ja', ko: 'Ko', fr: 'Fr', es: 'Es' };
 
-  function saveContent() {
-    try { localStorage.setItem(CONTENT_KEY, JSON.stringify(content)); } catch (err) {}
-  }
+  var LANG_KEY = 'lhr.lang.v1';
+  var curLang = 'zh';
+  try {
+    var savedLang = localStorage.getItem(LANG_KEY);
+    if (LANGS.indexOf(savedLang) !== -1) { curLang = savedLang; }
+  } catch (err) {}
 
-  var content = readContent();
-
-  var heroName = document.querySelector('.hero-name');
-  var heroMeta = document.querySelector('.hero-meta');
-  var heroNote = document.querySelector('.hero-note');
   var tlWrap = document.getElementById('timeline');
-  var tlTools = document.getElementById('tl-tools');
   var cPhone = document.getElementById('contact-phone');
   var cEmail = document.getElementById('contact-email');
-  var devBtn = document.getElementById('dev-toggle');
+  var langBtn = document.getElementById('lang-btn');
+  var langMenu = document.getElementById('lang-menu');
+  var langLabel = document.getElementById('lang-label');
 
-  function editField(el, apply) {
-    if (!el) { return; }
-    el.addEventListener('blur', function () {
-      if (!devMode) { return; }
-      apply();
-      saveContent();
-    });
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
-    });
+  function tlText(item, base) {
+    var suffix = TL_SUFFIX[curLang];
+    if (suffix && typeof item[base + suffix] === 'string') { return item[base + suffix]; }
+    return item[base];
   }
+
+  function tr(key) {
+    var dict = I18N[curLang] || I18N.zh;
+    return (typeof dict[key] === 'string') ? dict[key] : key;
+  }
+
+  function heroMetaText() {
+    return (curLang === 'en') ? '2014.7.22 — ?' : '2014.7.22 — ?';
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = HTML_LANG[curLang] || 'zh-CN';
+    document.documentElement.classList.toggle('font-italic', LATIN_LANGS.indexOf(curLang) !== -1);
+    document.title = tr('doc.title');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      el.textContent = tr(el.getAttribute('data-i18n'));
+    });
+    var hm = document.querySelector('.hero-meta');
+    if (hm) { hm.textContent = heroMetaText(); }
+
+    var opts = langMenu.querySelectorAll('.lang-opt');
+    Array.prototype.forEach.call(opts, function (opt) {
+      var on = (opt.getAttribute('data-lang') === curLang);
+      opt.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    langLabel.textContent = tr('lang.label');
+    try { localStorage.setItem(LANG_KEY, curLang); } catch (err) {}
+  }
+
+  function closeLangMenu() {
+    langMenu.hidden = true;
+    langBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  langBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = langMenu.hidden;
+    langMenu.hidden = !open;
+    langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(langMenu.querySelectorAll('.lang-opt'), function (opt) {
+    opt.addEventListener('click', function (e) {
+      e.stopPropagation();
+      curLang = opt.getAttribute('data-lang');
+      applyI18n();
+      renderTimeline();
+      closeLangMenu();
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!langMenu.hidden && !langMenu.contains(e.target) && e.target !== langBtn) { closeLangMenu(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeLangMenu(); }
+  });
 
   function renderTimeline() {
     tlWrap.textContent = '';
-
-    content.timeline.forEach(function (item) {
+    DATA.timeline.forEach(function (item, idx) {
+      var isLast = (idx === DATA.timeline.length - 1);
       var date = document.createElement('div');
       date.className = 'tl-date';
-      date.textContent = item.date;
+      date.textContent = tlText(item, 'date');
 
       var axis = document.createElement('div');
-      axis.className = 'tl-axis';
+      axis.className = 'tl-axis' + (isLast ? ' tl-axis-last' : '');
       axis.setAttribute('aria-hidden', 'true');
       var dot = document.createElement('span');
       dot.className = 'dot';
@@ -752,72 +887,24 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
       var title = document.createElement('p');
       title.className = 'tl-title';
+      var titleText = tlText(item, 'title');
       if (item.href) {
         var link = document.createElement('a');
         link.href = item.href;
         link.target = '_blank';
         link.rel = 'noopener';
-        link.textContent = item.title;
+        link.textContent = titleText;
         title.appendChild(link);
       } else {
-        title.textContent = item.title;
+        title.textContent = titleText;
       }
 
       var desc = document.createElement('p');
       desc.className = 'tl-desc';
-      desc.textContent = item.desc;
+      desc.textContent = tlText(item, 'desc');
 
       main.appendChild(title);
       main.appendChild(desc);
-
-      if (devMode) {
-        /* 编辑目标对准真正的文本容器：
-           带链接的标题文本在 <a> 内，直接编辑 <a> 才能继承链接颜色；
-           否则编辑 <p> 本身。plaintext-only 杜绝浏览器注入带样式的标签。 */
-        var titleTarget = (title.firstChild && title.firstChild.nodeName === 'A') ? title.firstChild : title;
-        date.setAttribute('contenteditable', 'plaintext-only');
-        titleTarget.setAttribute('contenteditable', 'plaintext-only');
-        desc.setAttribute('contenteditable', 'plaintext-only');
-        if (titleTarget !== title) {
-          titleTarget.addEventListener('click', function (e) { e.preventDefault(); });
-        }
-
-        editField(date, function () { item.date = date.textContent.trim(); });
-        editField(titleTarget, function () { item.title = titleTarget.textContent.trim(); });
-        editField(desc, function () { item.desc = desc.textContent.trim(); });
-
-        var row = document.createElement('div');
-        row.className = 'dev-row';
-
-        var linkBtn = document.createElement('button');
-        linkBtn.type = 'button';
-        linkBtn.className = 'linkbtn';
-        linkBtn.textContent = item.href ? '改链接' : '加链接';
-        linkBtn.addEventListener('click', function () {
-          var url = prompt('这一段要链接到哪里？留空表示不要链接。', item.href || '');
-          if (url === null) { return; }
-          item.href = url.trim();
-          saveContent();
-          renderTimeline();
-        });
-        row.appendChild(linkBtn);
-
-        var delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'linkbtn';
-        delBtn.textContent = '删除这一段';
-        delBtn.addEventListener('click', function () {
-          var at = content.timeline.indexOf(item);
-          if (at < 0) { return; }
-          content.timeline.splice(at, 1);
-          saveContent();
-          renderTimeline();
-        });
-        row.appendChild(delBtn);
-
-        main.appendChild(row);
-      }
-
       tlWrap.appendChild(date);
       tlWrap.appendChild(axis);
       tlWrap.appendChild(main);
@@ -825,71 +912,14 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   }
 
   function renderPage() {
-    heroName.textContent = content.hero.name;
-    heroMeta.textContent = content.hero.meta;
-    heroNote.textContent = content.hero.note;
-
-    cPhone.textContent = content.contact.phoneText;
-    cPhone.href = 'tel:' + content.contact.phone;
-    cEmail.textContent = content.contact.email;
-    cEmail.href = 'mailto:' + content.contact.email;
-
+    cPhone.textContent = DATA.contact.phoneText;
+    cPhone.href = 'tel:' + DATA.contact.phone;
+    cEmail.textContent = DATA.contact.email;
+    cEmail.href = 'mailto:' + DATA.contact.email;
     renderTimeline();
-
-    [heroName, heroMeta, heroNote, cPhone, cEmail].forEach(function (el) {
-      el.setAttribute('contenteditable', devMode ? 'plaintext-only' : 'false');
-    });
-
-    tlTools.hidden = !devMode;
   }
 
-  function paintDevBtn() {
-    devBtn.textContent = devMode ? '退出开发者模式' : '开发者模式';
-    devBtn.setAttribute('data-on', devMode ? 'true' : 'false');
-  }
-
-  devBtn.addEventListener('click', function () {
-    if (devMode) {
-      devMode = false;
-      paintDevBtn();
-      renderPage();
-      showToast('已退出开发者模式');
-      return;
-    }
-    var pwd = prompt('请输入密码：');
-    if (pwd === null) { return; }
-    if (pwd !== DEV_PASSWORD) {
-      showToast('密码不对');
-      return;
-    }
-    devMode = true;
-    paintDevBtn();
-    renderPage();
-    showToast('开发者模式已开启，可以直接改页面内容');
-  });
-
-  document.getElementById('add-tl').addEventListener('click', function () {
-    if (!devMode) { return; }
-    content.timeline.push({ date: '某一年', title: '新的一段', desc: '', href: '' });
-    saveContent();
-    renderTimeline();
-  });
-
-  editField(heroName, function () { content.hero.name = heroName.textContent.trim(); });
-  editField(heroMeta, function () { content.hero.meta = heroMeta.textContent.trim(); });
-  editField(heroNote, function () { content.hero.note = heroNote.textContent.trim(); });
-  editField(cPhone, function () {
-    var text = cPhone.textContent.trim();
-    content.contact.phoneText = text;
-    content.contact.phone = text.replace(/[^0-9+]/g, '');
-    cPhone.href = 'tel:' + content.contact.phone;
-  });
-  editField(cEmail, function () {
-    content.contact.email = cEmail.textContent.trim();
-    cEmail.href = 'mailto:' + content.contact.email;
-  });
-
-  paintDevBtn();
+  applyI18n();
   renderPage();
 
   /* ---------- 提示条 ---------- */
@@ -907,7 +937,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        showToast('已复制');
+        showToast(tr('toast.copied'));
       }).catch(fallbackCopy);
     } else {
       fallbackCopy();
@@ -923,7 +953,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
       document.body.removeChild(box);
-      showToast(ok ? '已复制' : '复制失败，手动选一下吧');
+      showToast(ok ? tr('toast.copied') : tr('toast.copyFail'));
     }
   }
 
